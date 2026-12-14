@@ -64,6 +64,8 @@
                 <td>
                     <a href="/board/view/<%= row.idx %>?page=<%= page %>">
                         <%= row.title %>
+                        <% if (imageData[row.idx]) { %>
+    📷                  <% } %>
                     </a>
                 </td>
 

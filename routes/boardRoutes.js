@@ -6,6 +6,8 @@ const router = express.Router();
 
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
+const imageDataPath = path.join(__dirname, '../data/postImages.json');
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -51,7 +53,7 @@ router.route('/write')
         userid: req.session.userid
     });
 })
-.post(async(req,res)=>{
+.post(upload.single('image'), async(req,res)=>{
     if (!req.session.userid) {
         return res.redirect('/users/login');
     }
@@ -69,6 +71,18 @@ router.route('/write')
    try{
     let sql = `insert into board values(NULL, ?, ?, ?, 0, now(), '')`;
     let [results] = await dbConn.query(sql, [userid, title, content]);
+
+if (req.file) {
+    fs.mkdirSync(path.dirname(imageDataPath), { recursive: true });
+
+    let imageData = {};
+    if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
+    }
+
+    imageData[results.insertId] = `/uploads/${req.file.filename}`;
+    fs.writeFileSync(imageDataPath, JSON.stringify(imageData, null, 4));
+}
 
     console.log('글 등록 성공:', results);
     return res.redirect('/board/list');
@@ -144,11 +158,17 @@ router.route('/list{/*page}')
             [rows] = await dbConn.query(sql, [offset, pageCount]);
         }
 
+        let imageData = {};
+        if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
+        }
+
         return res.render('list', {
-            rows: rows,
-            page: page,
-            totalPage: totalPage,
-            keyword: keyword
+        rows: rows,
+        page: page,
+        totalPage: totalPage,
+        keyword: keyword,
+        imageData: imageData
         });
 
     } catch(err) {
@@ -182,16 +202,23 @@ router.route('/view/:idx')
             rows[0].hit = Number(rows[0].hit) + 1;
         }
         rows[0].content = n12br(rows[0].content);
+
+        let imageData = {};
+        if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
+        }
+
         return res.render('view', {
-             row: rows[0],
-             page: page,
-             loginUserid: req.session.userid
-    });
-    } catch(err) {
-        console.error(`${idx} 글번호 조회 오류:`, err);
-        return res.status(400).send('글 조회 오류');
-    }
-}); 
+        row: rows[0],
+        page: page,
+        loginUserid: req.session.userid,
+        image: imageData[idx] || null
+        });
+        } catch(err) {
+            console.error(`${idx} 글번호 조회 오류:`, err);
+            return res.status(400).send('글 조회 오류');
+        }
+    }); 
 //글 수정
 router.route('/edit/:idx')
 .get(async (req, res)=>{
@@ -203,13 +230,21 @@ router.route('/edit/:idx')
         let sql = `select * from board where idx = ${idx}`;
         let[rows] = await dbConn.query(sql);
         if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다');
-        return res.render('edit', { row: rows[0] });
+        let imageData = {};
+        if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
+    }
+
+        return res.render('edit', {
+        row: rows[0],
+        image: imageData[idx] || null
+    });
     } catch(err) {
         console.error(`${idx} 글번호 조회 오류:`, err);
         return res.status(400).send('글 조회 오류');
     }
 })
-.post(async (req, res)=>{
+.post(upload.single('image'), async (req, res)=>{
     //글 번호 파라메터
     let idx = req.params.idx;
      // post data 얻기
@@ -223,7 +258,18 @@ router.route('/edit/:idx')
     try{
         let sql = `update board set title = '${title}',content = '${content}' where idx = ${idx}`;
         let [results] = await dbConn.query(sql);
-        return res.render('edit_res', {error:false});
+
+        if (req.file) {
+        let imageData = {};
+
+        if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
+        }
+
+        imageData[idx] = `/uploads/${req.file.filename}`;
+        fs.writeFileSync(imageDataPath, JSON.stringify(imageData, null, 4));
+    }
+return res.render('edit_res', {error:false});
     } catch(err) {
         console.error('업데이트 쿼리 실행 오류:', err);
         return res.render('edit_res', {error:true});
@@ -242,14 +288,28 @@ router.route('/del/:idx')
     // mysql 모듈 불러오기
     const dbConn = require('../db/dbConnect');
     // 글 삭제
-    try{
-        let sql = `delete from board where idx = ${idx}`;
-        let [results] = await dbConn.query(sql);
-        return res.render('del_res', {error:false});
-    } catch(err) {
-        console.error('업데이트 쿼리 실행 오류:', err);
-        return res.render('del_res', {error:true});
+   try {
+    let imageData = {};
+    if (fs.existsSync(imageDataPath)) {
+        imageData = JSON.parse(fs.readFileSync(imageDataPath, 'utf8'));
     }
+
+    let sql = `delete from board where idx = ?`;
+    await dbConn.query(sql, [idx]);
+
+    if (imageData[idx]) {
+        let imagePath = path.join(__dirname, '../uploads', path.basename(imageData[idx]));
+        if (fs.existsSync(imagePath)) fs.unlinkSync(imagePath);
+
+        delete imageData[idx];
+        fs.writeFileSync(imageDataPath, JSON.stringify(imageData, null, 4));
+    }
+
+    return res.render('del_res', {error:false});
+} catch(err) {
+    console.error('글 삭제 오류:', err);
+    return res.render('del_res', {error:true});
+}
 });
 
 module.exports = router;

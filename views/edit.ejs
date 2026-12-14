@@ -29,7 +29,8 @@
             </p>
 
             <form name="edit" action="" method="post"
-                  class="edit-form">
+                class="edit-form"
+                enctype="multipart/form-data">
 
                 <label for="userid">작성자</label>
                 <input
@@ -56,6 +57,17 @@
                     name="content"
                     required
                 ><%= row.content %></textarea>
+                <% if (image) { %>
+        <div class="view-image">
+        <img src="<%= image %>" alt="기존 게시글 사진">
+        </div>
+        <% } %>
+
+        <label for="image">사진 변경</label>
+        <input type="file" id="image" name="image" accept="image/*">
+            <div class="image-preview">
+                <img id="preview" style="display: none;" alt="사진 미리보기">
+            </div>
 
                 <div class="edit-buttons">
 
@@ -71,5 +83,21 @@
             </form>
         </div>
     </div>
+    <script>
+    const imageInput = document.getElementById('image');
+    const preview = document.getElementById('preview');
+
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+    });
+</script>
 </body>
 </html>

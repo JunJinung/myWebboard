@@ -5,6 +5,7 @@ require('dotenv').config();
 const express = require('express');
 //path 모듈
 const path = require('path');
+const multer = require('multer');
 
 //crypto 모듈
 const crypto = require('crypto');
@@ -54,6 +55,12 @@ app.get('/', (req, res) => {
 //라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).send('사진은 5MB 이하만 업로드할 수 있습니다.');
+    }
+    return res.status(400).send(err.message);
+});
 
 //서버 실행
 app.listen(PORT, '0.0.0.0', ()=> {
