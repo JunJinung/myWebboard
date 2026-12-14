@@ -795,3 +795,48 @@ body {
 .result-button:hover {
     background: #315bd3;
 }
+.logout-btn {
+    padding: 9px 16px;
+    border: 1px solid #173fbd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #173fbd;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #173fbd;
+    color: #ffffff;
+}
+.search-form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-form input {
+    width: 280px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #cbd5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #173fbd;
+}
+
+@media (max-width: 600px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        width: 100%;
+    }
+}

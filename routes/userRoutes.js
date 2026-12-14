@@ -73,9 +73,20 @@ router.route('/login')
 });
 
 // 라우팅 설정
+router.post('/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error('로그아웃 오류:', err);
+            return res.status(500).send('로그아웃 처리 중 오류가 발생했습니다.');
+        }
+
+        res.clearCookie('connect.sid');
+        return res.redirect('/users/login');
+    });
+});
+
 router.route('/info')
 .get((req,res)=>{
-    //세션에서 인증 정보 얻기
     let userid = req.session.userid;
     let name = req.session.name;
     if( !userid || !name) {

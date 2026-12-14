@@ -13,9 +13,12 @@
     <header class="header">
         <a href="/" class="logo">MY WEBBOARD</a>
 
-        <nav class="nav">
-            <a href="/">홈</a>
-            <a href="/board/list" class="active">게시판</a>
+       <nav class="nav">
+        <a href="/">홈</a>
+        <a href="/board/list" class="active">게시판</a>
+        <form action="/users/logout" method="POST">
+            <button type="submit" class="logout-btn">로그아웃</button>
+        </form>
         </nav>
     </header>
 
@@ -24,10 +27,22 @@
     </div>
 
     <div class="content-box">
-
         <div style="text-align: right;">
             <a href="/board/write" class="btn">글쓰기</a>
         </div>
+        <form action="/board/list" method="GET" class="search-form">
+            <input
+                type="text"
+                name="keyword"
+                placeholder="제목 또는 내용을 검색하세요."
+                value="<%= keyword || '' %>"
+            >
+            <button type="submit" class="btn">검색</button>
+
+            <% if (keyword) { %>
+                <a href="/board/list" class="btn">전체 목록</a>
+            <% } %>
+    </form>
 
         <table class="board-table">
             <tr>
@@ -58,17 +73,17 @@
         </table>
 
         
-        <div class="pagination">
+    <div class="pagination">
 
-            <% let prev = page - 1; %>
-            <% let next = page + 1; %>
+        <% let prev = page - 1; %>
+        <% let next = page + 1; %>
 
             <% if (prev >= 0) { %>
-                <a href="/board/list/<%= prev %>">이전</a>
-            <% } %>
+            <a href="/board/list/<%= prev %>?keyword=<%= encodeURIComponent(keyword || '') %>">이전</a>
+        <% } %>
 
-            <% if (next < totalPage) { %>
-                <a href="/board/list/<%= next %>">다음 &gt;</a>
+        <% if (next < totalPage) { %>
+            <a href="/board/list/<%= next %>?keyword=<%= encodeURIComponent(keyword || '') %>">다음 &gt;</a>
             <% } %>
 
         </div>

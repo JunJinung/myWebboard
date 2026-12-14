@@ -50,42 +50,85 @@ router.route('/write')
 }
 });
 // 글 목록
-router.route('/list{/*page}') // 선택적 파라메터로 page 받기
+router.route('/list{/*page}')
 .get(async (req, res)=> {
-    let page = req.params.page || 0;  // 페이지 받기
-    //변수 설정
-    let totalCount = 0; // 전체 글의 수
-    let pageCount = 5; //페이지 당 글의 수
-    let totalPage = 0; // 전체 페이지 수
-    let offset = 0; //페이지의 시작 글 위치
-    //db 연결
+    let page = Number(req.params.page || 0);
+    let keyword = (req.query.keyword || '').trim();
+
+    let pageCount = 5;
+    let totalPage = 0;
+    let offset = 0;
+
     let dbConn = require('../db/dbConnect');
-    try{
-        //전체 글의 수 조회
-        let sql = 'select count(*) as cnt from board';
-        let[results] = await dbConn.query(sql);
-        totalCount = results[0].cnt;
-        totalPage = Math.ceil(totalCount/pageCount);
-        if (page < 0) page = 0;
-        if(page >= totalPage ) page = totalPage-1;
+
+    try {
+        let sql;
+        let results;
+
+        if (keyword) {
+            sql = 'select count(*) as cnt from board where title like ? or content like ?';
+            [results] = await dbConn.query(sql, [`%${keyword}%`, `%${keyword}%`]);
+        } else {
+            sql = 'select count(*) as cnt from board';
+            [results] = await dbConn.query(sql);
+        }
+
+        let totalCount = results[0].cnt;
+        totalPage = Math.ceil(totalCount / pageCount);
+
+        if (totalPage === 0) {
+            page = 0;
+        } else {
+            if (page < 0) page = 0;
+            if (page >= totalPage) page = totalPage - 1;
+        }
+
         offset = page * pageCount;
+
     } catch(err) {
         console.error('전체 글수 조회 오류:', err);
         return res.status(400).send('전체 글수 조회 오류');
     }
-    //페이지 글 목록 조회
-    try{
-        let sql = `select idx, userid, title, reg_date, hit from board order by idx desc limit ${offset}, ${pageCount}`;
-        let[rows] = await dbConn.query(sql);
-        return res.render('list', {rows: rows, page: page, totalPage: totalPage});
-    }
-    catch(err) {
+
+    try {
+        let sql;
+        let rows;
+
+        if (keyword) {
+            sql = `select idx, userid, title, reg_date, hit
+                   from board
+                   where title like ? or content like ?
+                   order by idx desc
+                   limit ?, ?`;
+
+            [rows] = await dbConn.query(sql, [
+                `%${keyword}%`,
+                `%${keyword}%`,
+                offset,
+                pageCount
+            ]);
+        } else {
+            sql = `select idx, userid, title, reg_date, hit
+                   from board
+                   order by idx desc
+                   limit ?, ?`;
+
+            [rows] = await dbConn.query(sql, [offset, pageCount]);
+        }
+
+        return res.render('list', {
+            rows: rows,
+            page: page,
+            totalPage: totalPage,
+            keyword: keyword
+        });
+
+    } catch(err) {
         console.error(`${page} 페이지 글 목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
     }
-
-
 });
+
 //글보기
 router.route('/view/:idx')
 .get(async (req, res)=>{
