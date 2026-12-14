@@ -48,23 +48,17 @@
                 >
 
                 <label for="content">내용</label>
-                <textarea
-                    id="content"
-                    name="content"
-                    placeholder="내용을 입력하세요"
-                    required
-                ></textarea>
+                <textarea id="content" name="content" placeholder="내용을 입력하세요" required></textarea>
+                <label for="image">사진 선택</label>
+                    <input type="file" id="image" accept="image/*">
 
+                <div class="image-preview"> 
+                    <img id="preview" style="display: none;" alt="선택한 사진 미리보기">
+                </div>
                 <div class="write-buttons">
-                    <a href="/board/list" class="write-cancel">
-                        취소
-                    </a>
+                    <a href="/board/list" class="write-cancel">취소</a>
 
-                    <input
-                        type="submit"
-                        value="등록하기"
-                        class="write-submit"
-                    >
+                    <input type="submit"value="등록하기"class="write-submit">
                 </div>
 
             </form>
@@ -75,3 +69,19 @@
 
 </body>
 </html>
+<script>
+    const imageInput = document.getElementById('image');
+    const preview = document.getElementById('preview');
+
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+    });
+</script>

@@ -840,3 +840,88 @@ body {
         width: 100%;
     }
 }
+.mypage-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.mypage-profile,
+.mypage-posts {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #cbd5f5;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(30, 64, 175, 0.05);
+}
+
+.mypage-profile h1,
+.mypage-posts h2 {
+    color: #173fbd;
+    margin-top: 0;
+}
+
+.mypage-profile p {
+    color: #334155;
+    margin: 15px 0;
+}
+
+.mypage-posts table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.mypage-posts th,
+.mypage-posts td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e8edf7;
+    text-align: center;
+}
+
+.mypage-posts th {
+    color: #173fbd;
+    background: #f5f8ff;
+}
+
+.mypage-posts td a {
+    color: #253a38;
+    text-decoration: none;
+}
+
+.mypage-posts td a:hover {
+    color: #173fbd;
+}
+
+.mypage-empty {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.mypage-list-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #173fbd;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.mypage-list-btn:hover {
+    background: #315bd3;
+}
+.image-preview {
+    margin-top: 15px;
+}
+
+.image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    object-fit: contain;
+    border: 1px solid #cbd5f5;
+}

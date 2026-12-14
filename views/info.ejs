@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">MY WEBBOARD</a>
+
+        <nav class="nav">
+            <a href="/">홈</a>
+            <a href="/board/list">게시판</a>
+            <a href="/users/info" class="active">마이페이지</a>
+            <form action="/users/logout" method="POST">
+                <button type="submit" class="logout-btn">로그아웃</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="mypage-container">
+
+        <section class="mypage-profile">
+            <h1>마이페이지</h1>
+            <p><strong>이름</strong> <%= name %></p>
+            <p><strong>아이디</strong> <%= userid %></p>
+        </section>
+
+        <section class="mypage-posts">
+            <h2>내가 작성한 게시글</h2>
+
+            <% if (rows.length === 0) { %>
+                <p class="mypage-empty">작성한 게시글이 없습니다.</p>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>번호</th>
+                            <th>제목</th>
+                            <th>작성일</th>
+                            <th>조회수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% rows.forEach(row => { %>
+                            <tr>
+                                <td><%= row.idx %></td>
+                                <td>
+                                    <a href="/board/view/<%= row.idx %>">
+                                        <%= row.title %>
+                                    </a>
+                                </td>
+                                <td><%= row.reg_date %></td>
+                                <td><%= row.hit %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } %>
+
+            <a href="/board/list" class="mypage-list-btn">게시판으로 돌아가기</a>
+        </section>
+    </main>
+</body>
+</html>

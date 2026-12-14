@@ -86,12 +86,29 @@ router.post('/logout', (req, res) => {
 });
 
 router.route('/info')
-.get((req,res)=>{
+.get(async (req,res)=>{
     let userid = req.session.userid;
     let name = req.session.name;
-    if( !userid || !name) {
-        return res.status(401).send('로그인이 필요합니다.');
+    if (!userid || !name) {
+        return res.redirect('/users/login');
     }
-    return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
+    const dbConn = require('../db/dbConnect');
+    try {
+        let sql = `
+            select idx, title, reg_date, hit
+            from board
+            where userid = ?
+            order by idx desc
+        `;
+        let [rows] = await dbConn.query(sql, [userid]);
+        return res.render('info', {
+            userid: userid,
+            name: name,
+            rows: rows
+        });
+    } catch(err) {
+        console.error('마이페이지 조회 오류:', err);
+        return res.status(400).send('마이페이지 조회 오류');
+    }
 });
 module.exports = router;
