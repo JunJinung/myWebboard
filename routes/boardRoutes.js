@@ -1,30 +1,53 @@
 // express module 불러오기
 const express = require('express');
+
 // 라우터 생성
 const router = express.Router();
+
+// 로그인 확인
+router.use((req, res, next) => {
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+
+    next();
+});
 // 라우팅 설정
 router.route('/write')
 .get((req,res)=>{
-    res.render('write');
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+
+    res.render('write', {
+        userid: req.session.userid
+    });
 })
 .post(async(req,res)=>{
- // post data 얻기
-    const {userid, title, content} = req.body;
-    if( !userid || !title || !content) {
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+
+    const userid = req.session.userid;
+
+    const {title, content} = req.body;
+
+    if (!title || !content) {
         return res.status(400).send('필수값이 입력되지 않았습니다.');
-    } 
+    }
     // mysql 모듈 불러오기
     const dbConn = require('../db/dbConnect');
     // 글 등록
-    try{
-        let sql = `insert into board values(NULL, '${userid}', '${title}','${content}',0,now(), '')`;
-        let [results] = await dbConn.query(sql);
-        console.log('글 등록 성공:', results);
-        return res.redirect('/board/list');
-    } catch(err) {
-        console.error('쿼리 실행 오류:', err);
-        return res.status(400).send('쿼리 실행 오류');
-    }
+   try{
+    let sql = `insert into board values(NULL, ?, ?, ?, 0, now(), '')`;
+    let [results] = await dbConn.query(sql, [userid, title, content]);
+
+    console.log('글 등록 성공:', results);
+    return res.redirect('/board/list');
+} catch(err) {
+    console.error('쿼리 실행 오류:', err);
+    return res.status(400).send('쿼리 실행 오류');
+}
 });
 // 글 목록
 router.route('/list{/*page}') // 선택적 파라메터로 page 받기
@@ -81,6 +104,12 @@ router.route('/view/:idx')
         let sql = `select * from board where idx = ${idx}`;
         let[rows] = await dbConn.query(sql);
         if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다');
+        if (req.session.userid !== rows[0].userid) {
+            let hitSql = 'update board set hit = hit + 1 where idx = ?';
+            await dbConn.query(hitSql, [idx]);
+
+            rows[0].hit = Number(rows[0].hit) + 1;
+        }
         rows[0].content = n12br(rows[0].content);
         return res.render('view', {
              row: rows[0],
