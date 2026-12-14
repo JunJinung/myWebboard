@@ -20,7 +20,7 @@ router.route('/write')
         let sql = `insert into board values(NULL, '${userid}', '${title}','${content}',0,now(), '')`;
         let [results] = await dbConn.query(sql);
         console.log('글 등록 성공:', results);
-        return res.render('write_res', {error:false});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('쿼리 실행 오류:', err);
         return res.status(400).send('쿼리 실행 오류');
@@ -67,6 +67,7 @@ router.route('/list{/*page}') // 선택적 파라메터로 page 받기
 router.route('/view/:idx')
 .get(async (req, res)=>{
     let idx = req.params.idx;
+    let page = req.query.page || 0;
     //db연결
     let dbConn = require('../db/dbConnect');
 
@@ -81,7 +82,11 @@ router.route('/view/:idx')
         let[rows] = await dbConn.query(sql);
         if (rows.length == 0) return res.status(400).send('글이 존재하지 않습니다');
         rows[0].content = n12br(rows[0].content);
-        return res.render('view', { row: rows[0] });
+        return res.render('view', {
+             row: rows[0],
+             page: page,
+             loginUserid: req.session.userid
+    });
     } catch(err) {
         console.error(`${idx} 글번호 조회 오류:`, err);
         return res.status(400).send('글 조회 오류');

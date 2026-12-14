@@ -14,10 +14,7 @@ const app = express();
 //포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req,res) => {
-    res.status(200);
-    res.send('mywebboard');
-});
+
 //뷰 엔진 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -39,6 +36,18 @@ app.use(session({
         maxAge: 1000*60*60*24
     } 
 }));
+
+
+// 메인 페이지 라우팅
+app.get('/', (req, res) => {
+    // 로그인 여부 확인
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+
+    // 로그인 상태라면 게시판 목록으로 이동
+    return res.redirect('/board/list');
+});
 
 
 //라우터 미들웨어 등록

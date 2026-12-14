@@ -37,18 +37,19 @@
                 <td colspan="2"><input type = "reset" value = "초기화"><input type = "submit" value = "등록"> </td>
             </tr>
         </table>
-        <table>
-    <tr>
-        <td width="50%">
-            <a href="/board/edit/<%= row.idx %>">[수정]</a>
-        </td>
-        <td>
-            <a href="/board/del/<%= row.idx %>">[삭제]</a>
-        </td>
-    </tr>
-    <tr>
-        <td colspan="2">
-            <a href="/board/list">[목록]</a>
+        <% if (loginUserid === row.userid) { %>
+    <table>
+        <tr>
+            <td width="50%">
+                <a href="/board/edit/<%= row.idx %>?page=<%= page %>">[수정]</a>
+            </td>
+            <td>
+                <a href="/board/del/<%= row.idx %>?page=<%= page %>">[삭제]</a>
+            </td>
+        </tr>
+    </table>
+    <% } %>
+        <a href="/board/list/<%= page %>">[목록]</a>
         </td>
     </tr>
 </table>
