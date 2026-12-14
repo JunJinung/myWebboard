@@ -4,55 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<style>
-    table { width: 600px; }
-</style>
 <body>
-    <h1>게시판</h1>
 
-    <a href="/board/write">[글쓰기]</a>
-
-    <table>
-        <tr>
-            <th>글번호</th>
-            <th>작성자</th>
-            <th>제 목</th>
-            <th>작성일</th>
-            <th>조회</th>
-        </tr>
-        <% for(let i = 0; i < rows.length ; i++) {
-            let row = rows[i];
-        %>
-        <tr>
-            <td><%= row.idx %></td>
-            <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>"><%= row.title %></a></td>
-            <td><%= row.reg_date %></td>
-            <td><%= row.hit %></td>
-        </tr>
-        <% } %>
-    </table>
-    <%
-        let prev = page-1;
-        let next = page+1;
-    %>
-    <table>
-        <tr>
-            <td width = "33%">
-                <% if (prev >= 0) { %>
-                <a href="/board/list/<%= prev %>">[이전]</a>
-                <% } %>
-            </td>
-            <td></td>
-            <td  width = "33%">
-                <% if (next < totalPage ) { %>
-                <a href="/board/list/<%= next %>">[다음]</a>
-                <% } %>
-            </td>
-        </tr>
-
-    </table>
     
+    <header class="header">
+        <a href="/" class="logo">MY WEBBOARD</a>
+
+        <nav class="nav">
+            <a href="/">홈</a>
+            <a href="/board/list" class="active">게시판</a>
+        </nav>
+    </header>
+
+    <div class="page-title">
+        <h1>자유게시판</h1>
+    </div>
+
+    <div class="content-box">
+
+        <div style="text-align: right;">
+            <a href="/board/write" class="btn">글쓰기</a>
+        </div>
+
+        <table class="board-table">
+            <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>작성일</th>
+                <th>조회</th>
+            </tr>
+
+            <% for(let i = 0; i < rows.length; i++) {
+                let row = rows[i];
+            %>
+            <tr>
+                <td><%= row.idx %></td>
+
+                <td>
+                    <a href="/board/view/<%= row.idx %>?page=<%= page %>">
+                        <%= row.title %>
+                    </a>
+                </td>
+
+                <td><%= row.userid %></td>
+                <td><%= row.reg_date %></td>
+                <td><%= row.hit %></td>
+            </tr>
+            <% } %>
+        </table>
+
+        
+        <div class="pagination">
+
+            <% let prev = page - 1; %>
+            <% let next = page + 1; %>
+
+            <% if (prev >= 0) { %>
+                <a href="/board/list/<%= prev %>">이전</a>
+            <% } %>
+
+            <% if (next < totalPage) { %>
+                <a href="/board/list/<%= next %>">다음 &gt;</a>
+            <% } %>
+
+        </div>
+
+    </div>
+
 </body>
 </html>

@@ -1,16 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글삭제</title>
+
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글삭제</h1>
-    <form name = 'del' action="" method = "post">
-        <p>정말 삭제하시겠습니다?</p>
-        <input type = "reset" onclick="history.go(-1)" value="취소">
-        <input type = "submit" value = "삭제">
-    </form>
+
+    <header class="header">
+        <a href="/" class="logo">MY WEBBOARD</a>
+
+        <nav class="nav">
+            <a href="/">홈</a>
+            <a href="/board/list">게시판</a>
+        </nav>
+    </header>
+
+    <div class="delete-container">
+
+        <div class="delete-box">
+
+            <h1>게시글 삭제</h1>
+
+            <p class="delete-description">
+                정말 이 게시글을 삭제하시겠습니까?<br>
+                삭제한 게시글은 다시 복구할 수 없습니다.
+            </p>
+
+            <form name="del" action="" method="post">
+
+                <div class="delete-buttons">
+
+                    <a href="javascript:history.go(-1)"
+                       class="delete-cancel">
+                        취소
+                    </a>
+
+                    <input
+                        type="submit"
+                        value="삭제하기"
+                        class="delete-submit"
+                    >
+
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

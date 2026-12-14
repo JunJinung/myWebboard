@@ -1,18 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글수정</title>
+
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <h1>글수정</h1>
-    <% if( error ) { %>
-        <p style = "color: red;">글 수정 오류 입니다.</p>
-        <button onclick="history.go(-1)">돌아가기</button>
-    <% } else {%>
-        <p style = "color: green;">글이 수정되었습니다.</p>
-        <button onclick="location.href = '/board/list'">목록</button>
-    <% } %>
+
+    <header class="header">
+        <a href="/" class="logo">MY WEBBOARD</a>
+
+        <nav class="nav">
+            <a href="/">홈</a>
+            <a href="/board/list">게시판</a>
+        </nav>
+    </header>
+
+    <div class="result-container">
+
+        <div class="result-box">
+
+            <h1>글수정</h1>
+
+            <% if (error) { %>
+
+                <p class="result-message result-error">
+                    글 수정 중 오류가 발생했습니다.
+                </p>
+
+                <button class="result-button"
+                        onclick="history.go(-1)">
+                    돌아가기
+                </button>
+
+            <% } else { %>
+
+                <p class="result-message result-success">
+                    글이 수정되었습니다.
+                </p>
+
+                <button class="result-button"
+                        onclick="location.href='/board/list'">
+                    게시판 목록
+                </button>
+
+            <% } %>
+        </div>
+    </div>
 </body>
 </html>
