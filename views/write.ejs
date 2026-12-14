@@ -29,7 +29,8 @@
             </p>
 
             <form name="write" action="" method="post"
-                  class="write-form">
+            class="write-form"
+            enctype="multipart/form-data">>
 
                 <label>작성자</label>
                 <input
@@ -50,7 +51,7 @@
                 <label for="content">내용</label>
                 <textarea id="content" name="content" placeholder="내용을 입력하세요" required></textarea>
                 <label for="image">사진 선택</label>
-                    <input type="file" id="image" accept="image/*">
+                    <input type="file" id="image" name="image" accept="image/*">
 
                 <div class="image-preview"> 
                     <img id="preview" style="display: none;" alt="선택한 사진 미리보기">

@@ -21,6 +21,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 //정적 파일 서비스
 app.use(express. static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 //바디파서
 app.use(express.json()); //application/json 파싱
