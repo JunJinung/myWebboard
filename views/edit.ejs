@@ -15,14 +15,14 @@
             </tr>
             <tr>
                 <td>제목</td>
-                <td><input type = "text" name = "title" placeholder="제목 입력" value="<% row.title %>" required></td>
+                <td><input type = "text" name = "title" placeholder="제목 입력" value="<%= row.title %>" required></td>
             </tr>
             <tr>
                 <td>내용</td>
-                <td><textarea name = "content" cols = "30" rows = "10" required></textarea></td>
+                <td><textarea name = "content" cols = "30" rows = "10" required><%= row.content%></textarea></td>
             </tr>
             <tr>
-                <td colspan="2"><input type = "reset" value = "초기화"><input type = "submit" value = "등록"> </td>
+                <td colspan="2"><input type = "reset" value = "취소" onclick="history.go(-1)"><input type = "submit" value = "수정"> </td>
             </tr>
         </table>
     </form>
