@@ -8,38 +8,28 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-
     <header class="header">
         <a href="/" class="logo">MY WEBBOARD</a>
 
-        <nav class="nav">
-            <a href="/">홈</a>
-            <a href="/board/list">게시판</a>
+        <nav class="nav"><a href="/">홈</a>
+        <a href="/board/list">게시판</a>
         </nav>
     </header>
 
     <div class="result-container">
-
-        <div class="result-box">
+    <div class="result-box">
 
             <h1>글수정</h1>
 
             <% if (error) { %>
-
                 <p class="result-message result-error">
                     글 수정 중 오류가 발생했습니다.
                 </p>
-
-                <button class="result-button"
-                        onclick="history.go(-1)">
-                    돌아가기
-                </button>
+                <button class="result-button" onclick="history.go(-1)">돌아가기</button>
 
             <% } else { %>
 
-                <p class="result-message result-success">
-                    글이 수정되었습니다.
-                </p>
+                <p class="result-message result-success">글이 수정되었습니다.</p>
 
                 <button class="result-button"
                         onclick="location.href='/board/list'">

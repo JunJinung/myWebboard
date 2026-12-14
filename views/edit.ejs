@@ -12,15 +12,13 @@
     <header class="header">
         <a href="/" class="logo">MY WEBBOARD</a>
 
-        <nav class="nav">
-            <a href="/">홈</a>
-            <a href="/board/list">게시판</a>
+        <nav class="nav"><a href="/">홈</a>
+        <a href="/board/list">게시판</a>
         </nav>
     </header>
 
     <div class="edit-container">
-
-        <div class="edit-box">
+    <div class="edit-box">
 
             <h1>글수정</h1>
 
@@ -28,9 +26,7 @@
                 작성한 게시글의 내용을 수정할 수 있습니다.
             </p>
 
-            <form name="edit" action="" method="post"
-                class="edit-form"
-                enctype="multipart/form-data">
+            <form name="edit" action="" method="post" class="edit-form" enctype="multipart/form-data">
 
                 <label for="userid">작성자</label>
                 <input
@@ -52,15 +48,11 @@
                     required
                 >
                 <label for="content">내용</label>
-                <textarea
-                    id="content"
-                    name="content"
-                    required
-                ><%= row.content %></textarea>
+                <textarea id="content" name="content" required><%= row.content %></textarea>
                 <% if (image) { %>
-        <div class="view-image">
-        <img src="<%= image %>" alt="기존 게시글 사진">
-        </div>
+                <div class="view-image">
+                <img src="<%= image %>" alt="기존 게시글 사진">
+            </div>
         <% } %>
 
         <label for="image">사진 변경</label>
@@ -68,17 +60,11 @@
             <div class="image-preview">
                 <img id="preview" style="display: none;" alt="사진 미리보기">
             </div>
-
-                <div class="edit-buttons">
-
-                    <a href="javascript:history.go(-1)"
+        <div class="edit-buttons">
+                  <a href="javascript:history.go(-1)"
                        class="edit-cancel">취소</a>
 
-                    <input
-                        type="submit"
-                        value="수정하기"
-                        class="edit-submit"
-                    >
+                    <input type="submit" value="수정하기" class="edit-submit">
                 </div>
             </form>
         </div>

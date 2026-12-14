@@ -19,11 +19,8 @@
     </header>
 
     <div class="view-container">
-
         <div class="view-box">
-
             <h1><%= row.title %></h1>
-
             <div class="view-info">
                 <span>작성자 : <%= row.userid %></span>
                 <span>작성일 : <%= row.reg_date %></span>
@@ -31,7 +28,6 @@
             </div>
 
             <div class="view-content"><%- row.content %></div>
-
             <% if (image) { %>
             <div class="view-image">
                 <img src="<%= image %>" alt="게시글 사진">
@@ -39,11 +35,8 @@
             <% } %>
 
             <div class="view-buttons">
-
                 <div>
-                    <a href="/board/list/<%= page %>" class="view-list">
-                        목록
-                    </a>
+                    <a href="/board/list/<%= page %>" class="view-list">목록</a>
                 </div>
 
                 <% if (loginUserid === row.userid) { %>

@@ -48,7 +48,6 @@ router.route('/write')
     if (!req.session.userid) {
         return res.redirect('/users/login');
     }
-
     res.render('write', {
         userid: req.session.userid
     });
@@ -59,7 +58,6 @@ router.route('/write')
     }
 
     const userid = req.session.userid;
-
     const {title, content} = req.body;
 
     if (!title || !content) {
@@ -72,7 +70,7 @@ router.route('/write')
     let sql = `insert into board values(NULL, ?, ?, ?, 0, now(), '')`;
     let [results] = await dbConn.query(sql, [userid, title, content]);
 
-if (req.file) {
+    if (req.file) {
     fs.mkdirSync(path.dirname(imageDataPath), { recursive: true });
 
     let imageData = {};
@@ -86,10 +84,10 @@ if (req.file) {
 
     console.log('글 등록 성공:', results);
     return res.redirect('/board/list');
-} catch(err) {
+    } catch(err) {
     console.error('쿼리 실행 오류:', err);
     return res.status(400).send('쿼리 실행 오류');
-}
+    }
 });
 // 글 목록
 router.route('/list{/*page}')
@@ -135,25 +133,16 @@ router.route('/list{/*page}')
     try {
         let sql;
         let rows;
-
-        if (keyword) {
-            sql = `select idx, userid, title, reg_date, hit
-                   from board
+        if (keyword) {sql = `select idx, userid, title, reg_date, hit from board
                    where title like ? or content like ?
                    order by idx desc
                    limit ?, ?`;
 
-            [rows] = await dbConn.query(sql, [
-                `%${keyword}%`,
-                `%${keyword}%`,
-                offset,
-                pageCount
-            ]);
+        [rows] = await dbConn.query(sql, [`%${keyword}%`, `%${keyword}%`, offset, pageCount]);
         } else {
-            sql = `select idx, userid, title, reg_date, hit
-                   from board
-                   order by idx desc
-                   limit ?, ?`;
+        sql = `select idx, userid, title, reg_date, hit from board
+                order by idx desc
+                limit ?, ?`;
 
             [rows] = await dbConn.query(sql, [offset, pageCount]);
         }
@@ -185,7 +174,7 @@ router.route('/view/:idx')
     //db연결
     let dbConn = require('../db/dbConnect');
 
-      function n12br(str){
+    function n12br(str){
         if(typeof str !=='string' ) return str;
         return str.replace(/\n/g, '<br>');
     }
@@ -306,10 +295,10 @@ router.route('/del/:idx')
     }
 
     return res.render('del_res', {error:false});
-} catch(err) {
+    } catch(err) {
     console.error('글 삭제 오류:', err);
     return res.render('del_res', {error:true});
-}
+    }
 });
 
 module.exports = router;

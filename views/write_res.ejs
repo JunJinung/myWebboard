@@ -12,7 +12,6 @@
 
     <header class="header">
         <a href="/" class="logo">MY WEBBOARD</a>
-
         <nav class="nav">
             <a href="/">홈</a>
             <a href="/board/list">게시판</a>
@@ -20,21 +19,12 @@
     </header>
 
     <div class="result-container">
-
         <div class="result-box">
-
             <h1>글쓰기</h1>
-
             <% if (error) { %>
+                <p class="result-message result-error">글 등록 중 오류가 발생했습니다.</p>
 
-                <p class="result-message result-error">
-                    글 등록 중 오류가 발생했습니다.
-                </p>
-
-                <button class="result-button"
-                        onclick="history.go(-1)">
-                    돌아가기
-                </button>
+                <button class="result-button" onclick="history.go(-1)">돌아가기</button>
 
             <% } else { %>
 

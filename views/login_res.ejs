@@ -12,8 +12,7 @@
     <header class="header">
         <a href="/" class="logo">MY WEBBOARD</a>
 
-        <nav class="nav">
-            <a href="/">홈</a>
+        <nav class="nav"><a href="/">홈</a>
             <a href="/board/list">게시판</a>
         </nav>
     </header>
@@ -21,19 +20,13 @@
     <div class="result-container">
 
         <div class="result-box">
-
             <h1>로그인</h1>
-
             <% if (error) { %>
-
                 <p class="result-message result-error">
                     <%= msg %>
                 </p>
 
-                <button class="result-button"
-                        onclick="history.go(-1)">
-                    이전으로
-                </button>
+                <button class="result-button" onclick="history.go(-1)">이전으로</button>
 
             <% } else { %>
 
@@ -41,11 +34,7 @@
                     <%= name %>님, 방문을 환영합니다!
                 </p>
 
-                <button class="result-button"
-                        onclick="location.href='/users/info'">
-                    정보확인
-                </button>
-
+                <button class="result-button" onclick="location.href='/users/info'">정보확인</button>
             <% } %>
         </div>
     </div>
